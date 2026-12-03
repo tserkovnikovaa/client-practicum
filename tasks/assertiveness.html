@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Практическое упражнение по уверенному поведению: три способа выразить недовольство, подобрать фразу и потренироваться произносить ее вслух.">
+<title>Три способа выразить недовольство | Практикум</title>
+<style>
+:root{--ink:#24222c;--purple:#5149a7;--deep:#363071;--muted:#666270;--line:#e6e2e8;--soft:#f1edff;--cream:#faf9fc;--white:#fff;--focus:#a59be4}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;padding:0 0 55px;background:#faf9fc;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+a{color:var(--purple)}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.site-header{background:#fff;border-bottom:1px solid #eeeaf0}
+.site-nav{max-width:1110px;min-height:76px;padding:12px 20px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:18px}
+.site-logo{text-decoration:none;color:var(--ink);font-size:16px;font-weight:800;letter-spacing:-.04em;line-height:1.2}
+.site-logo small{display:block;margin-top:5px;font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#7e7a87}
+.site-links{display:flex;flex-wrap:wrap;gap:18px}
+.site-links a,.footer-links a{font-size:13px;color:var(--purple);font-weight:750;text-decoration:none}
+.site-links a:hover,.footer-links a:hover{text-decoration:underline}
+.container{max-width:870px;padding:26px 18px 75px;margin:0 auto}
+.page-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.back,.exit{text-decoration:none;color:var(--purple);font-size:14px;font-weight:650}.exit{font-size:13px}
+.hero{background:linear-gradient(115deg,#eeebff 0%,#faf9fc 70%,#fff 100%);border:1px solid #e4dff4;border-radius:21px;padding:29px 32px}
+.eyebrow{font-size:11px;letter-spacing:2px;font-weight:800;color:var(--purple);text-transform:uppercase}
+h1{font:750 clamp(29px,4.5vw,40px)/1.15 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:-.025em;color:var(--ink);margin:9px 0 10px}
+.tagline{color:var(--deep);font-size:16px;font-weight:650;margin:0 0 12px}
+.hero .intro{color:var(--muted);font-size:14px;line-height:1.7;max-width:700px;margin:0}
+.trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.trust span{border:1px solid #ded8f2;background:#f8f6ff;color:#5b528d;border-radius:999px;padding:5px 10px;font-size:12px}
+.stepper-wrap{margin:20px 0 17px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.step{min-width:0;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 7px;color:#6e677a;display:flex;justify-content:center;align-items:center;gap:8px;text-align:center;font-size:12px;font-weight:750}
+.step .num{border:1px solid #e0dce9;background:#f7f5f9;border-radius:50%;width:25px;height:25px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;font-weight:800}
+.step[aria-current="step"]{background:var(--purple);color:#fff;border-color:var(--purple)}
+.step[aria-current="step"] .num{background:#eeebff;color:var(--purple);border-color:transparent}
+.step.done:not([aria-current="step"]){background:#eeebff;color:var(--deep);border-color:#dcd7f0}
+.step.done:not([aria-current="step"]) .num{background:#dcd5fa;border-color:transparent}
+.step-subtitle{margin:7px 2px 0;color:#7e768c;font-size:12px;text-align:right}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:17px;padding:30px 34px;box-shadow:0 5px 20px rgba(24,36,19,.025)}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px}.part{font-size:11px;color:var(--purple);font-weight:800;letter-spacing:1.3px;text-transform:uppercase}
+h2{font:750 clamp(22px,3vw,26px)/1.25 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);margin:10px 0 10px}
+.lede{margin:0 0 23px;color:var(--muted);line-height:1.7;max-width:690px;font-size:14px}
+.fieldblock{margin:0 0 22px}.question{display:block;font-size:15px;font-weight:750;line-height:1.45;margin-bottom:5px}
+.hint{font-size:13px;color:#777081;margin:3px 0 9px;line-height:1.6}
+.field{display:block;width:100%;border:1px solid #d8d2e3;border-radius:10px;background:#fff;color:var(--ink);padding:12px 13px;font:14px/1.55 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;outline:none;resize:vertical;min-height:100px}
+.field:focus{border-color:var(--purple);box-shadow:0 0 0 3px #eeebff}.field::placeholder{color:#877f91;font-style:italic;opacity:1}
+.note{background:#f8f6ff;border-left:3px solid #aaa0dc;border-radius:0 9px 9px 0;padding:13px 15px;color:#655a80;font-size:13px;line-height:1.7;margin:7px 0 21px}
+.models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:3px 0 23px}
+.model{border:1px solid #e5e0ef;background:#fcfbfe;border-radius:12px;padding:14px 14px 16px;min-width:0}
+.model .number{font:750 11px/1.3 system-ui,sans-serif;letter-spacing:1px;color:#8b80b3;text-transform:uppercase}
+.model h3{font-size:15px;line-height:1.4;margin:8px 0;color:#3d366a}.model p{font-size:13px;color:#6d6479;margin:0;line-height:1.65}
+.model.passive{background:#fbfafc}.model.aggressive{background:#fdf9f9;border-color:#f0dfe1}.model.aggressive h3{color:#84505d}.model.assertive{background:#f7f5ff;border-color:#dcd5f4}.model.assertive h3{color:var(--deep)}
+.model .example{margin-top:12px;border-top:1px solid rgba(70,53,99,.12);padding-top:10px;font-size:13px;font-weight:600;color:#554d62;line-height:1.5}
+.answerblock{border:1px solid #e6e2ee;border-radius:12px;padding:17px 18px;margin-bottom:13px;background:#fff}
+.answerblock .question{margin-bottom:5px}.answerblock .field{min-height:83px}
+.practice-phrase{background:#f3f0ff;border:1px solid #e5defb;border-radius:14px;padding:20px 21px;margin-bottom:21px}
+.practice-phrase .overline{font-size:11px;font-weight:800;color:#6b60a2;text-transform:uppercase;letter-spacing:1.1px}
+.practice-phrase blockquote{font:600 clamp(19px,3.2vw,25px)/1.45 Georgia,serif;color:#363071;margin:11px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.practice-phrase .empty{font:italic 13px/1.6 system-ui,sans-serif;color:#7e748e}
+.range-box{background:#f8f6ff;border:1px solid #e5e0f3;border-radius:13px;padding:17px 18px;min-width:0}
+.rangegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:13px 0 20px}
+.range-header{display:flex;justify-content:space-between;align-items:center;gap:10px}.range-header strong{color:var(--deep);font-size:14px}
+.score{min-width:48px;text-align:center;background:#eeebff;color:var(--deep);font-size:15px;font-variant-numeric:tabular-nums;font-weight:800;border-radius:9px;padding:4px 8px}
+input[type=range]{accent-color:var(--purple);width:100%;cursor:pointer;margin:14px 0 2px}
+.scale{display:flex;justify-content:space-between;color:#887f98;font-size:11px}
+.options{display:grid;gap:8px;margin:12px 0 24px}
+.option{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border-radius:10px;border:1px solid #e5e0ee;background:#fdfcff;font-size:13px;color:#574e67;cursor:pointer}
+.option input{accent-color:var(--purple);margin:4px 0 0;flex-shrink:0}
+.navigation{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #e8e4ed;padding-top:20px;margin-top:15px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;border:1px solid var(--purple);padding:11px 17px;background:var(--purple);color:white;font-size:13px;font-weight:750;text-decoration:none;min-height:43px}
+.btn:hover{background:var(--deep);border-color:var(--deep)}.btn.secondary{background:#fff;color:var(--purple);border-color:#bcb3e2}.btn.secondary:hover{background:#eeebff}.btn.ghost{border-color:transparent;background:transparent;color:#615a70}.btn.ghost:hover{background:#eeebff}
+.below{background:#f1edff;border-radius:15px;padding:21px 25px;margin:15px 0 0;display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+.below h3{margin:0 0 5px;font-size:15px;color:var(--deep)}.below p{margin:0;font-size:12px;color:var(--muted);max-width:410px;line-height:1.65}
+.buttons{display:flex;gap:9px;flex-wrap:wrap}
+.privacy{border-left:3px solid var(--purple);padding-left:13px;font-size:12px;line-height:1.65;color:var(--muted);margin:19px 0}
+.screen-status{font-size:12px;color:#6f62a0;margin-top:13px;min-height:18px}
+.footer-links{display:flex;align-items:center;gap:19px;flex-wrap:wrap;margin-top:13px;font-size:13px;color:var(--muted)}
+.footer-links .btn{margin-left:auto;font-size:12px}
+.print-content{display:none}
+@media(max-width:680px){.site-nav{min-height:64px;padding:14px;align-items:flex-start;flex-direction:column;gap:11px}.site-links{gap:17px}.container{padding:16px 12px 55px}.hero{padding:22px 20px}.sheet{padding:21px 17px}.models{grid-template-columns:1fr}.rangegrid{grid-template-columns:1fr}.below{padding:17px 18px}.footer-links .btn{margin-left:0}}
+@media(max-width:480px){.steps{gap:5px}.step{flex-direction:column;font-size:11px;padding:9px 3px;gap:3px}.step .num{width:22px;height:22px;font-size:12px}.buttons{width:100%}.buttons .btn{flex:1}.hero{padding:20px 17px}.sheet{padding:21px 16px}}
+@media print{
+@page{size:A4;margin:15mm}
+body,html{background:#fff!important;margin:0!important;padding:0!important;color:#24222c!important}
+.container{max-width:none;padding:0;margin:0}.screen{display:none!important}.print-content{display:block!important;font:10pt/1.55 Arial,sans-serif;color:#24222c}
+.print-header{border-bottom:2px solid #5149a7;margin-bottom:15px;padding:0 0 12px}.print-header h1{font:700 22pt/1.2 Arial,sans-serif;margin:0 0 6px;color:#363071}.print-header p{margin:0;color:#6f667a;font-size:9pt}
+.print-section{margin:18px 0 15px;break-inside:auto}.print-section h2{font:700 13pt Arial,sans-serif;padding-bottom:6px;border-bottom:1px solid #ded9ea;color:#363071;margin:0 0 11px}
+.print-line{font-size:10pt;line-height:1.55;margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere;break-inside:avoid;page-break-inside:avoid}.print-line b{color:#363071}
+.print-foot{font-size:9pt;color:#756c82;border-top:1px solid #e5e0e9;padding-top:12px;margin-top:24px}
+}
+</style>
+</head>
+<body>
+<header class="site-header screen"><div class="site-nav">
+ <a class="site-logo" href="https://tserkovnikovaa.github.io/client-practicum/">Анастасия Церковникова<small>Психолог-консультант · КПТ</small></a>
+ <nav class="site-links" aria-label="Навигация и контакты">
+  <a href="https://tserkovnikovaa.github.io/client-practicum/">Все упражнения</a>
+  <a href="https://t.me/tser_a" target="_blank" rel="noopener noreferrer">Telegram</a>
+  <a href="https://vk.com/id588880" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+ </nav>
+</div></header>
+<main class="container" id="app">
+ <div class="screen">
+  <div class="page-actions"><a class="back" href="https://tserkovnikovaa.github.io/client-practicum/">← Вернуться ко всем упражнениям</a><a class="exit" href="https://tserkovnikovaa.github.io/client-practicum/">Выйти из упражнения</a></div>
+  <header class="hero">
+   <div class="eyebrow">Практическое упражнение</div>
+   <h1>Три способа выразить недовольство</h1>
+   <p class="tagline">Как обозначить свою позицию без агрессии</p>
+   <p class="intro">В общении мы можем промолчать, ответить резко или сказать прямо, что нам не подходит. Это упражнение поможет рассмотреть три возможные реакции на одну ситуацию и попробовать уверенно сформулировать собственную позицию.</p>
+   <div class="trust"><span>4 небольших шага</span><span>Самостоятельная практика</span><span>Можно сохранить ответы</span></div>
+  </header>
+  <nav class="stepper-wrap" aria-label="Шаги упражнения"><div class="steps" id="steps"></div><div class="step-subtitle" id="step-subtitle">Шаг 1 из 4</div></nav>
+  <section class="sheet" aria-label="Упражнение">
+   <div class="topline"><span class="part" id="part">Шаг 1 из 4</span></div>
+   <div data-panel="0">
+    <h2>Моя ситуация</h2>
+    <p class="lede">Вспомните ситуацию, когда вас что-то не устроило и хотелось отреагировать по-другому. Для начала лучше выбрать не самый сложный эпизод.</p>
+    <div class="fieldblock"><label class="question" for="situation">Что произошло?</label><p class="hint">Кратко опишите ситуацию своими словами. Что сказал или сделал другой человек?</p><textarea class="field" id="situation" rows="4" placeholder="Опишите ситуацию, которую хотите рассмотреть…"></textarea></div>
+    <div class="fieldblock"><label class="question" for="goal">Чего вы хотели добиться?</label><p class="hint">Что было для вас важно в тот момент? Какого результата вы хотели?</p><textarea class="field" id="goal" rows="3" placeholder="Как бы вы хотели, чтобы эта ситуация разрешилась?"></textarea></div>
+    <div class="note">Уверенный ответ не гарантирует, что другой человек согласится или изменит свое поведение. Но он помогает обозначить вашу позицию и выбрать, как действовать дальше.</div>
+   </div>
+   <div data-panel="1" hidden>
+    <h2>Три возможные реакции</h2>
+    <p class="lede">Посмотрите, чем отличаются три способа реагирования. Затем попробуйте составить ответы для своей ситуации. Не нужно искать идеальные слова.</p>
+    <div class="models" aria-label="Три способа реагирования">
+     <article class="model passive"><div class="number">Способ 1</div><h3>Пассивный</h3><p>Свои желания или несогласие остаются невысказанными. Возможно, вы уступаете, чтобы избежать неприятного разговора.</p><div class="example">«Ладно, пусть будет так…»</div></article>
+     <article class="model aggressive"><div class="number">Способ 2</div><h3>Агрессивный</h3><p>Недовольство выражается через нападение, обвинение или обесценивание другого человека.</p><div class="example">«Хватит меня доставать!»</div></article>
+     <article class="model assertive"><div class="number">Способ 3</div><h3>Уверенный</h3><p>Вы прямо говорите о своей позиции или границе, не нападая на собеседника.</p><div class="example">«Мне это не подходит. Давайте обсудим другой вариант».</div></article>
+    </div>
+    <div class="answerblock"><label class="question" for="passive">Как мог бы звучать пассивный ответ?</label><p class="hint">Что вы сказали бы, если бы попытались избежать несогласия?</p><textarea class="field" id="passive" rows="3" placeholder="Ваш вариант…"></textarea></div>
+    <div class="answerblock"><label class="question" for="aggressive">Как мог бы звучать агрессивный ответ?</label><p class="hint">Что вы сказали бы, если бы выразили раздражение через нападение?</p><textarea class="field" id="aggressive" rows="3" placeholder="Ваш вариант…"></textarea></div>
+    <div class="answerblock"><label class="question" for="assertive">Как мог бы звучать уверенный ответ?</label><p class="hint">Попробуйте обозначить свою позицию ясно, без нападения и длинных оправданий.</p><textarea class="field" id="assertive" rows="3" placeholder="Ваш вариант…"></textarea></div>
+    <div class="note">Необязательно говорить мягко или соглашаться. Уверенная позиция может быть твердой и при этом уважительной.</div>
+   </div>
+   <div data-panel="2" hidden>
+    <h2>Попробуйте произнести фразу</h2>
+    <p class="lede">Потренируйтесь произносить уверенный ответ вслух в комфортной обстановке. Можно начать с чтения про себя, затем сказать тихо и перейти к обычному голосу.</p>
+    <div class="practice-phrase"><div class="overline">Ваша фраза</div><blockquote id="phrase" aria-live="polite"></blockquote></div>
+    <div class="fieldblock"><label class="question" for="practice-phrase-edit">Хотите немного изменить формулировку?</label><p class="hint">Можно сократить ее до одного-двух предложений. Изменения появятся и на предыдущем шаге.</p><textarea class="field" id="practice-phrase-edit" rows="2" placeholder="Напишите короткую фразу для репетиции…"></textarea></div>
+    <div class="rangegrid">
+     <div class="range-box"><div class="range-header"><label for="before"><strong>Напряжение до</strong></label><output class="score" id="before-value">Не оценено</output></div><input type="range" id="before" min="0" max="10" step="1" value="5"><div class="scale"><span>0 · нет</span><span>10 · очень сильное</span></div></div>
+     <div class="range-box"><div class="range-header"><label for="after"><strong>Напряжение после</strong></label><output class="score" id="after-value">Не оценено</output></div><input type="range" id="after" min="0" max="10" step="1" value="5"><div class="scale"><span>0 · нет</span><span>10 · очень сильное</span></div></div>
+    </div>
+    <p class="question">Получилось ли произнести фразу?</p>
+    <div class="options" role="radiogroup" aria-label="Результат речевой практики">
+     <label class="option"><input type="radio" name="spoken" value="Получилось произнести вслух"> Получилось произнести вслух</label>
+     <label class="option"><input type="radio" name="spoken" value="Получилось после паузы или нескольких попыток"> Получилось после паузы или нескольких попыток</label>
+     <label class="option"><input type="radio" name="spoken" value="Пока трудно произнести вслух"> Пока трудно произнести вслух</label>
+     <label class="option"><input type="radio" name="spoken" value="Пока не удалось попробовать"> Пока не удалось попробовать</label>
+    </div>
+    <div class="note">Если трудно, не нужно себя заставлять. Можно остановиться на чтении или проговорить лишь начало фразы. Для этого упражнения не требуется вступать в реальный конфликт.</div>
+   </div>
+   <div data-panel="3" hidden>
+    <h2>Что вы заметили?</h2>
+    <p class="lede">Завершите упражнение небольшим наблюдением. Можно ответить на один вопрос или оставить поля пустыми.</p>
+    <div class="fieldblock"><label class="question" for="observation">Что оказалось сложным или, наоборот, помогло?</label><p class="hint">Например, подобрать слова, начать говорить, выдержать паузу или произнести фразу уверенным голосом.</p><textarea class="field" id="observation" rows="3" placeholder="Что вы заметили во время упражнения?"></textarea></div>
+    <div class="fieldblock"><label class="question" for="remember">Какую фразу или мысль хочется взять с собой?</label><p class="hint">Можно записать один короткий ответ, который вы хотите запомнить для похожих ситуаций.</p><textarea class="field" id="remember" rows="3" placeholder="Мой вариант…"></textarea></div>
+    <div class="note">Уверенное поведение не обязательно означает отсутствие волнения. Важен сам опыт: вы можете пробовать говорить о своем, даже если это непривычно.</div>
+   </div>
+   <div class="navigation">
+    <button class="btn secondary" id="back" type="button">← Назад</button>
+    <button class="btn" id="next" type="button">Продолжить →</button>
+   </div>
+   <div class="screen-status" id="status" role="status" aria-live="polite">Ответы сохраняются в этом браузере.</div>
+  </section>
+  <footer class="below">
+   <div><h3>Ваши ответы к упражнению</h3><p>Можно вернуться к упражнению позже с того же устройства или сохранить все ответы одним файлом.</p></div>
+   <div class="buttons"><button class="btn secondary" id="save-txt" type="button">Скачать ответы TXT</button><button class="btn" id="save-pdf" type="button">Сохранить в PDF</button></div>
+  </footer>
+  <p class="privacy" id="privacy">Записи автоматически сохраняются в браузере этого устройства и не отправляются на сервер. На общем устройстве другие пользователи того же профиля браузера могут их увидеть. Чтобы передать результат психологу, сохраните его в PDF или TXT.</p>
+  <div class="footer-links"><a href="https://tserkovnikovaa.github.io/client-practicum/">Все упражнения</a><span>Связаться со мной: <a href="https://t.me/tser_a" target="_blank" rel="noopener noreferrer">Telegram</a> · <a href="https://vk.com/id588880" target="_blank" rel="noopener noreferrer">ВКонтакте</a></span><button class="btn ghost" id="reset" type="button">Очистить ответы</button></div>
+ </div>
+ <section id="print" class="print-content" aria-label="Результаты упражнения для печати"></section>
+</main>
+<script>
+(()=>{
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const KEY='client-practicum-assertive-three-responses-v2';
+ const empty=()=>({situation:'',goal:'',passive:'',aggressive:'',assertive:'',before:null,after:null,spoken:'',observation:'',remember:''});
+ let state=empty(),step=0,storageOk=true;
+ try{
+   const raw=JSON.parse(localStorage.getItem(KEY)||'null');
+   if(raw&&typeof raw==='object'&&!Array.isArray(raw)){
+     for(const k of Object.keys(state)){
+       if(Object.prototype.hasOwnProperty.call(raw,k)){
+         if(k==='before'||k==='after')state[k]=Number.isInteger(raw[k])&&raw[k]>=0&&raw[k]<=10?raw[k]:null;
+         else if(typeof raw[k]==='string')state[k]=raw[k].slice(0,30000);
+       }
+     }
+   }
+ }catch(e){storageOk=false}
+ const stepNames=['Ситуация','Три ответа','Практика','Наблюдения'];
+ const node=(tag,cls,content)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(content!==undefined)e.textContent=content;return e;};
+ function persist(){
+  try{localStorage.setItem(KEY,JSON.stringify(state));storageOk=true;$('status').textContent='Сохранено в браузере.';}
+  catch(e){storageOk=false;$('status').textContent='Автосохранение недоступно. Скачайте ответы перед закрытием страницы.';$('privacy').textContent='В этой среде автоматическое сохранение может быть недоступно. Скачайте PDF или TXT перед закрытием страницы. Данные не передаются на сервер.'}
+ }
+ function renderSteps(){
+  const list=$('steps');list.replaceChildren();
+  stepNames.forEach((label,i)=>{
+    const b=node('button','step');b.type='button';
+    b.append(node('span','num',String(i+1)),node('span','step-name',label));
+    b.setAttribute('aria-current',i===step?'step':'false');
+    if(i<step)b.classList.add('done');
+    b.addEventListener('click',()=>showStep(i));list.append(b);
+  });
+  $('step-subtitle').textContent='Шаг '+(step+1)+' из '+stepNames.length;
+ }
+ function syncPhrase(){
+  $('practice-phrase-edit').value=state.assertive;
+  const p=$('phrase');p.textContent=state.assertive.trim()||'Сначала запишите уверенный ответ на втором шаге. Здесь можно будет потренироваться произносить его вслух.';
+  p.classList.toggle('empty',!state.assertive.trim());
+ }
+ function syncScore(k){
+  $(k).value=state[k]===null?'5':String(state[k]);
+  $(k+'-value').textContent=state[k]===null?'Не оценено':state[k]+' / 10';
+ }
+ function showStep(i){
+  step=Math.max(0,Math.min(stepNames.length-1,i));
+  document.querySelectorAll('[data-panel]').forEach((p,j)=>p.hidden=j!==step);
+  $('part').textContent='Шаг '+(step+1)+' из '+stepNames.length;
+  $('back').hidden=step===0;
+  $('next').hidden=step===stepNames.length-1;
+  if(step===2){syncPhrase();syncScore('before');syncScore('after');}
+  renderSteps();
+  if(window.scrollY>80)window.scrollTo({top:0,behavior:'smooth'});
+ }
+ function bindText(k){
+  const el=$(k);el.value=state[k];
+  el.addEventListener('input',()=>{state[k]=el.value;if(k==='assertive')syncPhrase();persist()});
+ }
+ for(const k of ['situation','goal','passive','aggressive','assertive','observation','remember'])bindText(k);
+ $('practice-phrase-edit').addEventListener('input',e=>{
+  state.assertive=e.target.value;$('assertive').value=state.assertive;
+  const p=$('phrase');p.textContent=state.assertive.trim()||'Попробуйте составить короткий ответ.';
+  p.classList.toggle('empty',!state.assertive.trim());persist();
+ });
+ for(const k of ['before','after']){
+  $(k).addEventListener('input',e=>{state[k]=Number(e.target.value);syncScore(k);persist();});
+  syncScore(k);
+ }
+ document.querySelectorAll('[name="spoken"]').forEach(r=>{
+  r.checked=r.value===state.spoken;
+  r.addEventListener('change',()=>{if(r.checked){state.spoken=r.value;persist()}});
+ });
+ $('back').addEventListener('click',()=>showStep(step-1));
+ $('next').addEventListener('click',()=>showStep(step+1));
+ function line(block,label,value){
+  const p=node('p','print-line');p.append(node('b','',label+': '),document.createTextNode(value===null||value===undefined||String(value).trim()===''?'Не заполнено':String(value)));
+  block.append(p);
+ }
+ const sections=[
+  ['Ситуация',[['Что произошло', 'situation'],['Чего хотелось добиться','goal']]],
+  ['Три способа ответить',[['Пассивный ответ','passive'],['Агрессивный ответ','aggressive'],['Уверенный ответ','assertive']]],
+  ['Репетиция',[['Фраза для практики','assertive'],['Напряжение до','before'],['Напряжение после','after'],['Результат репетиции','spoken']]],
+  ['Наблюдения',[['Что оказалось сложным или помогло','observation'],['Что хочется запомнить','remember']]]
+ ];
+ function printValue(k){return (k==='before'||k==='after')&&state[k]!==null?state[k]+' / 10':state[k]}
+ function buildPrint(){
+  const out=$('print');out.replaceChildren();
+  const head=node('header','print-header');head.append(node('h1','','Три способа выразить недовольство'),node('p','','Практикум · Результаты самостоятельного упражнения'));out.append(head);
+  for(const [title,fields] of sections){const section=node('section','print-section');section.append(node('h2','',title));for(const [label,k] of fields)line(section,label,printValue(k));out.append(section);}
+  out.append(node('p','print-foot','Ответы подготовлены в упражнении «Три способа выразить недовольство».'));
+ }
+ function txtContent(){
+  const lines=['ТРИ СПОСОБА ВЫРАЗИТЬ НЕДОВОЛЬСТВО','Практикум · Результаты упражнения',''];
+  for(const [title,fields] of sections){lines.push(title.toUpperCase());for(const [label,k] of fields){const v=printValue(k);lines.push(label+': '+(v===null||v===undefined||String(v).trim()===''?'Не заполнено':v),'');}lines.push('');}
+  return lines.join('\n');
+ }
+ function downloadText(){
+  const blob=new Blob(['\ufeff'+txtContent()],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),link=node('a');
+  link.href=url;link.download='Практикум_Три_способа_выразить_недовольство.txt';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+  $('status').textContent='TXT-файл подготовлен для сохранения.';
+ }
+ $('save-pdf').addEventListener('click',()=>{buildPrint();$('status').textContent='В окне печати выберите «Сохранить как PDF».';window.print()});
+ $('save-txt').addEventListener('click',downloadText);
+ window.addEventListener('beforeprint',buildPrint);
+ $('reset').addEventListener('click',()=>{
+  if(!confirm('Очистить все ответы? Если они нужны, сначала сохраните PDF или TXT.'))return;
+  state=empty();
+  for(const k of ['situation','goal','passive','aggressive','assertive','observation','remember'])$(k).value='';
+  document.querySelectorAll('[name="spoken"]').forEach(r=>r.checked=false);
+  syncPhrase();syncScore('before');syncScore('after');persist();showStep(0);
+ });
+ showStep(0);
+ if(!storageOk)$('status').textContent='Данные можно сохранить в PDF или TXT.';
+})();
+</script>
+</body>
+</html>
