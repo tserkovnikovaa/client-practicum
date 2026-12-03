@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9fc">
+<title>Мой план безопасности — Практика между встречами</title>
+<meta name="description" content="Интерактивная карточка для совместного с психологом составления плана безопасности. Ответы хранятся только на устройстве.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+:root{--accent:#5149a7;--faint:#eeebff;--coral:#f5b7a8}
+body{background:#faf9fc}
+.container-narrow{width:min(1060px,calc(100% - 36px));margin:auto}
+.sitehead{padding:17px 0;border-bottom:1px solid #e6e2e8;background:white}
+.sitehead .container-narrow{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-weight:800;letter-spacing:-.025em;font-size:15px}
+.brand small{display:block;letter-spacing:.08em;text-transform:uppercase;color:#787582;font-weight:500;font-size:9px;margin-top:2px}
+.back{font-size:13px;font-weight:700;color:var(--accent);text-decoration:none}
+.intro{padding:55px 0 30px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.15em;color:var(--accent);text-transform:uppercase}
+.intro h1{font-size:clamp(39px,5vw,69px);line-height:1.05;letter-spacing:-.055em;margin:15px 0}
+.intro h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:16px;line-height:1.7;max-width:690px}
+.mini-note{margin-top:22px;max-width:730px;padding:17px 21px;background:#f2f0ff;border-left:3px solid #827ad2;border-radius:11px;font-size:13px;line-height:1.65;color:#4f4962}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;padding:15px 0 75px;align-items:start}
+.sidebar,.panel{background:#fff;border:1px solid #e8e3ed;border-radius:23px;box-shadow:0 15px 35px rgba(73,55,100,.045)}
+.sidebar{padding:21px;position:sticky;top:18px}
+.side-title{font-size:12px;font-weight:800;color:#5d5966;margin:0 0 13px}
+.side-step{width:100%;border:0;background:transparent;display:flex;align-items:center;gap:10px;text-align:left;color:#656071;border-radius:12px;padding:11px 8px;font-size:12px;line-height:1.35}
+.side-step:hover{background:#f6f3ff}
+.side-step.current{color:#292252;background:#eeebff;font-weight:800}
+.side-step .number{display:grid;place-items:center;flex:none;width:27px;height:27px;border:1px solid #ded8ee;border-radius:9px;font-size:10px;font-weight:800;color:#696176;background:white}
+.side-step.done .number{background:#e9e4ff;color:#5149a7;border-color:#e9e4ff}
+.side-step.current .number{background:#5149a7;color:white;border-color:#5149a7}
+.side-sep{height:1px;background:#eeebf0;margin:13px 0}
+.privacy{font-size:11px;line-height:1.6;color:#767180}
+.panel{padding:35px 37px 27px;min-height:460px}
+.progressrow{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#807a87;font-size:12px;font-weight:700}
+.track{height:7px;background:#efecf5;border-radius:99px;margin:12px 0 29px;overflow:hidden}
+.fill{height:100%;background:#6057b2;border-radius:99px;width:14%;transition:width .2s ease}
+.step-icon{width:58px;height:58px;border-radius:17px;display:grid;place-items:center;background:#f7d4cb;font-size:25px;margin-bottom:22px;color:#544d56}
+.panel h2{font-size:clamp(25px,3vw,36px);line-height:1.17;letter-spacing:-.04em;margin:0 0 13px}
+.prompt{font-size:15px;line-height:1.75;max-width:610px;margin-bottom:13px;color:#514c58}
+.hint{font-size:12px;color:#77717e;line-height:1.65;margin-bottom:18px}
+.fieldlabel{display:block;font-weight:800;font-size:12px;margin-bottom:9px}
+textarea{width:100%;min-height:125px;resize:vertical;padding:16px 17px;border:1px solid #dcd5e6;border-radius:13px;color:#302d38;background:#fcfbff;font-size:14px;line-height:1.6}
+textarea:focus{border-color:#5149a7;outline:3px solid #e9e6ff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0 0}
+.chip{font-size:11px;border:1px solid #e3deed;border-radius:50px;background:white;padding:8px 11px;color:#595267;cursor:pointer}
+.chip:hover{background:#eeebff;border-color:#c8c2e8}
+.chips-label{font-size:11px;color:#807988;margin-top:15px}
+.actions{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-top:32px}
+.btn-primary,.btn-secondary,.btn-lite{border-radius:50px;padding:12px 21px;font-size:13px;font-weight:800;cursor:pointer}
+.btn-primary{background:#252232;color:white;border:1px solid #252232}
+.btn-primary:hover{background:#5149a7;border-color:#5149a7}
+.btn-secondary{background:white;color:#24222c;border:1px solid #d2cbda}
+.btn-secondary:hover{background:#f4f0ff}
+.btn-lite{background:transparent;color:#6b6477;border:1px solid transparent;font-size:11px}
+.btn-lite:hover{text-decoration:underline}
+.btn-secondary:disabled{opacity:.35;cursor:default}
+.saved{font-size:11px;color:#797383;margin-top:16px}
+.saved strong{color:#5149a7}
+.help-banner{background:#fff4ee;border-left:4px solid #db9988;color:#594e4f;border-radius:12px;padding:17px 19px;margin:0 0 22px;font-size:13px;line-height:1.7}
+.help-banner strong{color:#443b3d}
+.summary{display:none}
+.summary.visible{display:block}
+.summary-intro{margin-bottom:22px;color:#5a5562;font-size:13px;line-height:1.7}
+.summary-row{padding:14px 0;border-bottom:1px solid #e8e3ed;break-inside:avoid}
+.summary-row h3{font-size:14px;line-height:1.4;letter-spacing:0;margin-bottom:6px}
+.summary-row p{font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;color:#3d3844}
+.missing{color:#938c99!important;font-style:italic}
+.status{display:inline-block;background:#f4eae7;color:#80504b;border-radius:99px;padding:5px 11px;font-size:11px;font-weight:800;margin-bottom:13px}
+.summary-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.disclaimer{font-size:11px;color:#807985;line-height:1.6;padding-top:19px}
+.foot{padding:22px 0;background:#282431;color:#dad5df;font-size:12px}
+.foot .container-narrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.foot a{text-decoration:underline}
+#live{position:absolute;left:-99999px}
+@media(max-width:760px){
+ .intro{padding:36px 0 20px}
+ .layout{display:block;padding-bottom:48px}
+ .sidebar{position:static;margin-bottom:14px;padding:16px}
+ .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+ .side-step{font-size:10px;padding:7px 4px;gap:5px}
+ .side-step .number{width:24px;height:24px;flex:none}
+ .panel{padding:23px 19px;min-height:0}
+ .actions{flex-wrap:wrap}
+ .mini-note{margin-top:14px}
+}
+@media(max-width:400px){.steps{grid-template-columns:repeat(2,1fr)}.btn-primary,.btn-secondary{padding:11px 15px}}
+@media print{
+ @page{size:A4;margin:14mm}
+ body{background:white;color:black}
+ .sitehead,.intro,.sidebar,.progressrow,.track,.step-editor,.actions,.saved,.summary-actions,.foot,.chips,.help-banner{display:none!important}
+ .layout{display:block;padding:0;width:100%}
+ .panel{border:0;box-shadow:none;padding:0;min-height:0}
+ .summary{display:block!important}
+ .summary h2{font-size:22px;letter-spacing:normal}
+ .summary-intro{font-size:11px}
+ .summary-row{padding:10px 0}
+ .summary-row h3{font-size:12px}
+ .summary-row p{font-size:11px}
+ .disclaimer{font-size:10px}
+}
+</style>
+</head>
+<body>
+<header class="sitehead"><div class="container-narrow">
+<a class="brand" href="../index.html">Анастасия Церковникова<small>Психолог-консультант · КПТ</small></a>
+<a class="back" href="../index.html#materials">← Все упражнения</a>
+</div></header>
+<main>
+<section class="intro container-narrow">
+<div class="eyebrow">Упражнение 06 · Поддержка в трудный момент</div>
+<h1>Мой план <em>безопасности</em></h1>
+<p class="lead">Шесть небольших шагов, которые помогут заранее определить, что делать, когда эмоции становятся слишком сильными. Можно заполнить самостоятельно или вместе с психологом. Необязательно отвечать на все вопросы сразу.</p>
+<div class="mini-note">Это <strong>черновик для совместной работы со специалистом</strong>, а не замена помощи в кризисе. Если сейчас есть непосредственная опасность причинить себе вред или трудно оставаться в безопасности, не заполняйте форму вместо обращения за помощью: свяжитесь с близким человеком и местной экстренной службой (в России — <strong>112</strong>).</div>
+</section>
+<div class="layout container-narrow">
+<aside class="sidebar" aria-label="Этапы упражнения">
+<div class="side-title">Ваши шаги</div>
+<div class="steps" id="steps"></div>
+<div class="side-sep"></div>
+<p class="privacy"><strong>Конфиденциально.</strong> Записи остаются только в браузере этого устройства и не отправляются на сервер. Если устройством пользуются другие люди, они могут увидеть ваши ответы.</p>
+<button id="clear" type="button" class="btn-lite">Удалить ответы с устройства</button>
+</aside>
+<section class="panel" aria-live="off">
+<div id="editor" class="step-editor">
+ <div class="progressrow"><span id="counter">Шаг 1 из 6</span><span id="progress-text">1 / 6</span></div>
+ <div class="track"><div class="fill" id="fill"></div></div>
+ <div class="step-icon" id="step-icon" aria-hidden="true">01</div>
+ <h2 id="step-title"></h2>
+ <p class="prompt" id="step-prompt"></p>
+ <p class="hint" id="step-hint"></p>
+ <label class="fieldlabel" for="answer">Мои ответы</label>
+ <textarea id="answer" placeholder="Можно ответить коротко — даже одним предложением."></textarea>
+ <p class="chips-label" id="chips-label">Можно выбрать подсказку или написать свой вариант:</p>
+ <div id="chips" class="chips"></div>
+ <div class="actions"><button id="back" class="btn-secondary" type="button">← Назад</button><button id="next" class="btn-primary" type="button">Далее →</button></div>
+ <div class="saved" id="saved">Записи сохраняются в браузере автоматически.</div>
+</div>
+<div id="summary" class="summary">
+ <span class="status" id="status">Черновик</span>
+ <h2>Мой план безопасности</h2>
+ <p class="summary-intro">Сохраните эту карточку на устройстве и вместе с психологом проверьте, насколько план подходит именно вам, доступны ли указанные контакты и понятны ли действия в трудный момент.</p>
+ <div class="help-banner"><strong>Если опасность возникает прямо сейчас:</strong> обратитесь к человеку поддержки и в местную экстренную службу (в России — 112). Не полагайтесь только на эту карточку и не ждите планового приема.</div>
+ <div id="summary-list"></div>
+ <div class="summary-actions">
+   <button class="btn-primary" id="print" type="button">Распечатать / сохранить PDF</button>
+   <button class="btn-secondary" id="download" type="button">Скачать TXT</button>
+   <button class="btn-secondary" id="edit" type="button">Изменить ответы</button>
+ </div>
+ <p class="disclaimer">Это рабочая версия плана, а не оценка риска и не экстренная помощь. Важно обсудить ее с психологом или врачом и заранее уточнить местные кризисные контакты. Не забудьте сохранить файл: при очистке браузера записи исчезнут.</p>
+</div>
+<span id="live" role="status" aria-live="polite"></span>
+</section>
+</div>
+</main>
+<footer class="foot"><div class="container-narrow">
+<span>© Анастасия Церковникова · Практика между встречами</span>
+<span>Вопросы по упражнению: <a href="https://t.me/tser_a" target="_blank" rel="noopener">Telegram</a> (не экстренная служба)</span>
+</div></footer>
+<script>
+(function(){
+'use strict';
+var KEY='client-practicum-safety-plan-v1';
+var steps=[
+ {title:'Мои первые сигналы',nav:'Тревожные сигналы',prompt:'Как я замечаю, что эмоциональное напряжение нарастает?',hint:'Например, меняются мысли, ощущения в теле, эмоции или появляется сильный импульс действовать. Что у меня бывает самым первым?',chips:['Мысли ходят по кругу','Становится трудно сосредоточиться','Хочется срочно что-то выяснить','Появляется импульс причинить себе вред']},
+ {title:'Что я могу сделать самостоятельно',nav:'Что помогает мне',prompt:'Какие безопасные действия хотя бы немного помогают мне пережить напряжение?',hint:'Выберите только то, что вам подходит и что реально доступно. Можно начать с одного действия.',chips:['Включить музыку и подвигаться','Прогуляться','Назвать 5 предметов вокруг','Почувствовать стопы на полу']},
+ {title:'Люди и места для переключения',nav:'Люди и места',prompt:'Где и рядом с кем мне обычно спокойнее, даже если не обсуждать трудности?',hint:'Можно указать конкретного человека, спокойное общественное место или занятие среди других людей.',chips:['Выйти в знакомое спокойное место','Позвонить знакомому без обсуждения проблем','Побыть рядом с людьми']},
+ {title:'К кому я обращусь за поддержкой',nav:'Близкие и поддержка',prompt:'Кому я могу прямо сказать: «Мне сейчас тяжело, пожалуйста, помоги мне побыть в безопасности»?',hint:'Укажите имя, телефон и запасной контакт. Желательно заранее уточнить, готовы ли люди помочь и как с ними связаться.',chips:[]},
+ {title:'Профессиональная помощь',nav:'Специалисты и службы',prompt:'К кому я обращусь, если самостоятельные способы и близкие не помогают?',hint:'Запишите контакты врача, кризисной службы, доступной вне рабочего времени, и местный номер экстренной помощи. В России — 112.',chips:[]},
+ {title:'Как сделать пространство безопаснее',nav:'Безопасная обстановка',prompt:'Какие конкретные шаги помогут мне не иметь быстрого доступа к предметам или средствам, которыми можно причинить себе вред?',hint:'Продумайте совместно со специалистом: кто может помочь временно убрать или безопасно хранить потенциально опасные предметы, и куда можно уйти при сильном импульсе.',chips:['Попросить доверенного человека помочь с безопасным хранением опасных предметов','Перейти в место, где есть другие люди','Связаться с человеком поддержки']},
+];
+var answers=Array(steps.length).fill('');
+try{
+ var raw=localStorage.getItem(KEY);
+ if(raw){var parsed=JSON.parse(raw);if(Array.isArray(parsed)&&parsed.length===steps.length){answers=parsed.map(function(x){return String(x||'').slice(0,5000);});}}
+}catch(e){}
+var current=0,showingSummary=false;
+var $=function(id){return document.getElementById(id)};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(answers));$('saved').textContent='Сохранено только в этом браузере.';}catch(e){$('saved').textContent='Автосохранение недоступно. Сохраните текст в файл в конце.';}}
+function showEditor(){showingSummary=false;$('editor').style.display='block';$('summary').classList.remove('visible');render();}
+function render(){
+ $('counter').textContent='Шаг '+(current+1)+' из 6';
+ $('progress-text').textContent=(current+1)+' / 6';
+ $('fill').style.width=((current+1)/6*100)+'%';
+ $('step-icon').textContent=('0'+(current+1)).slice(-2);
+ $('step-title').textContent=steps[current].title;
+ $('step-prompt').textContent=steps[current].prompt;
+ $('step-hint').textContent=steps[current].hint;
+ $('answer').value=answers[current];
+ $('back').disabled=current===0;
+ $('next').textContent=current===5?'Посмотреть мой план →':'Далее →';
+ $('chips').replaceChildren();
+ $('chips-label').style.display=steps[current].chips.length?'block':'none';
+ steps[current].chips.forEach(function(s){
+  var b=document.createElement('button');b.type='button';b.className='chip';b.textContent='+ '+s;
+  b.addEventListener('click',function(){
+   var existing=$('answer').value.trim();
+   if(existing.indexOf(s)===-1){$('answer').value=existing?(existing+'\n'+s):s;answers[current]=$('answer').value;save();}
+   $('answer').focus();
+  });
+  $('chips').appendChild(b);
+ });
+ $('steps').replaceChildren();
+ steps.forEach(function(s,i){
+  var b=document.createElement('button');b.type='button';b.className='side-step'+(i===current?' current':'')+(answers[i].trim()?' done':'');
+  if(i===current)b.setAttribute('aria-current','step');
+  var n=document.createElement('span');n.className='number';n.textContent=('0'+(i+1)).slice(-2);
+  var name=document.createElement('span');name.textContent=s.nav;
+  b.append(n,name);
+  b.addEventListener('click',function(){current=i;showEditor();});
+  $('steps').appendChild(b);
+ });
+}
+function record(){
+ answers[current]=$('answer').value.slice(0,5000);
+ save();
+}
+function summaryText(){
+ var arr=['МОЙ ПЛАН БЕЗОПАСНОСТИ','Рабочая карточка для обсуждения со специалистом','','Если есть непосредственная опасность — обратитесь за срочной помощью (в России: 112).',''];
+ steps.forEach(function(s,i){arr.push((i+1)+'. '+s.title);arr.push(answers[i].trim()||'Не заполнено');arr.push('');});
+ arr.push('Важно: этот план следует проверить и согласовать со специалистом.');
+ return arr.join('\n');
+}
+function showSummary(){
+ record();showingSummary=true;
+ $('editor').style.display='none';$('summary').classList.add('visible');
+ $('summary-list').replaceChildren();
+ steps.forEach(function(s,i){
+  var row=document.createElement('div');row.className='summary-row';
+  var title=document.createElement('h3');title.textContent=(i+1)+'. '+s.title;
+  var p=document.createElement('p');p.textContent=answers[i].trim()||'Пока не заполнено';
+  if(!answers[i].trim())p.classList.add('missing');
+  row.append(title,p);$('summary-list').appendChild(row);
+ });
+ var filled=answers.filter(function(a){return a.trim()!=='';}).length;
+ $('status').textContent=filled===6?'Заполнено · требуется согласование со специалистом':'Черновик · заполнено '+filled+' из 6';
+ $('live').textContent='План открыт для проверки и сохранения';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+$('answer').addEventListener('input',record);
+$('back').addEventListener('click',function(){if(current>0){record();current--;render();}});
+$('next').addEventListener('click',function(){record();if(current<5){current++;render();}else showSummary();});
+$('edit').addEventListener('click',function(){showEditor();window.scrollTo({top:0,behavior:'smooth'});});
+$('print').addEventListener('click',function(){window.print();});
+$('download').addEventListener('click',function(){
+ var blob=new Blob(['\ufeff'+summaryText()],{type:'text/plain;charset=utf-8'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Мой_план_безопасности.txt';
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+});
+$('clear').addEventListener('click',function(){
+ if(!confirm('Удалить все ответы на этом устройстве? Это действие нельзя отменить.'))return;
+ answers=Array(steps.length).fill('');current=0;
+ try{localStorage.removeItem(KEY);}catch(e){}
+ showEditor();$('live').textContent='Ответы удалены с устройства';
+});
+showEditor();
+})();
+</script>
+</body></html>
