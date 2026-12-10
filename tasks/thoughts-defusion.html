@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
+<title>Мысли — это мысли | Практика между встречами</title>
+<meta name="description" content="Интерактивная ACT-практика когнитивного разделения: замечать мысли и возвращаться к выбранным действиям, не пытаясь подавлять внутренний диалог.">
+<style>
+:root{--ink:#24222c;--purple:#5149a7;--deep:#363071;--muted:#666270;--line:#e6e2e8;--lav:#eeebff;--light:#faf9fc;--white:#fff;--peach:#fbe9e2;--mint:#edf7f3;--focus:#a59be4}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth}body{background:var(--light);color:var(--ink);margin:0;font:16px/1.57 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+a{color:var(--purple)}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.site-header{background:#fff;border-bottom:1px solid #eeeaf0}.site-nav{max-width:1110px;min-height:76px;padding:12px 20px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:18px}.site-logo{text-decoration:none;color:var(--ink);font-size:16px;font-weight:800;letter-spacing:-.04em;line-height:1.2}.site-logo small{display:block;margin-top:5px;font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#7e7a87}.site-links{display:flex;flex-wrap:wrap;gap:18px}.site-links a{font-size:13px;color:var(--purple);font-weight:750;text-decoration:none}.site-links a:hover{text-decoration:underline}
+.wrap{max-width:900px;margin:0 auto;padding:26px 18px 75px}.back{display:inline-block;margin-bottom:20px;color:var(--purple);text-decoration:none;font-size:14px;font-weight:650}
+.hero{padding:30px 35px;background:linear-gradient(120deg,#eeebff,#faf9fc 65%,#fff);border:1px solid #e4dff4;border-radius:22px}
+.eyebrow{font-size:11px;letter-spacing:2px;font-weight:800;color:var(--purple);text-transform:uppercase}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.12;letter-spacing:-.03em;margin:9px 0 12px}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.25;margin:0 0 10px}
+h3{font-size:17px;margin:0 0 8px}p{margin:6px 0 12px}.lead{font-size:16px;color:#514968;max-width:720px}
+.small{font-size:13px;color:var(--muted);line-height:1.6}.note{background:#f3f0ff;border-left:3px solid #aaa0dc;padding:13px 15px;border-radius:0 10px 10px 0;font-size:14px;margin:16px 0}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}.pill{padding:5px 11px;border-radius:99px;border:1px solid #dcd5ef;background:#f8f6ff;font-size:12px;color:var(--deep)}
+.stepper{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:21px 0 15px}
+.step-btn{border:1px solid var(--line);border-radius:12px;background:#fff;color:#695f76;padding:12px 8px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;font-weight:750;min-width:0}
+.step-btn span{display:grid;place-items:center;width:23px;height:23px;border-radius:100%;background:#f2eff8;color:var(--purple)}
+.step-btn[aria-current=step]{background:var(--purple);color:#fff;border-color:var(--purple)}.step-btn[aria-current=step] span{background:#fff;color:var(--purple)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:19px;padding:28px 31px;margin-bottom:17px;box-shadow:0 6px 25px rgba(38,26,65,.035)}.screen{display:none}.screen.current{display:block}
+.section-eyebrow{font-size:12px;font-weight:800;color:var(--purple);text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px}
+.field{margin:17px 0}.field label{display:block;font-weight:740;font-size:14px;margin-bottom:5px}.field .help{font-size:13px;color:var(--muted);margin:4px 0 8px}
+textarea,input[type=text]{width:100%;padding:12px 13px;border:1px solid #d8d2e3;border-radius:11px;background:#fff;color:var(--ink);font-size:14px;line-height:1.55}textarea{min-height:78px;resize:vertical}textarea::placeholder,input::placeholder{color:#8c8496;font-style:italic;opacity:1}
+textarea:focus,input[type=text]:focus{border-color:var(--purple);outline:none;box-shadow:0 0 0 3px #eeebff}
+.examples{background:#fbfaff;border:1px solid #eeeaf5;padding:11px 13px;border-radius:11px;color:#655c75;font-size:13px;margin-top:8px}
+.prompt{background:#f6f3ff;border-radius:14px;padding:18px 19px;margin:17px 0}.prompt strong{color:var(--deep)}.highlight{font-size:clamp(18px,2.8vw,23px);font-weight:600;color:var(--deep);margin:8px 0;line-height:1.46;overflow-wrap:anywhere}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.rangebox{padding:13px 15px;background:#f8f6ff;border:1px solid #e7e1f3;border-radius:12px}.range-head{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;font-weight:700}.num{font-weight:800;color:var(--deep);background:var(--lav);padding:4px 8px;border-radius:7px}.rangebox input[type=range]{width:100%;accent-color:var(--purple);margin:15px 0 3px}
+.scale{display:flex;justify-content:space-between;font-size:10px;color:#817990}
+.choice-group{display:flex;flex-wrap:wrap;gap:9px}.choice{border:1px solid #ded8ef;background:#fff;padding:10px 13px;border-radius:10px;font-size:13px;color:#5d5474}.choice[aria-pressed=true]{background:var(--lav);color:var(--deep);border-color:var(--purple);font-weight:750}
+.observer{margin:20px 0;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:17px;border:1px solid #e9e3f5;border-radius:13px;background:linear-gradient(125deg,#f6f3ff,#fff)}.timer{font-variant-numeric:tabular-nums;font-size:28px;font-weight:760;color:var(--deep)}
+.btn{border-radius:11px;border:1px solid var(--purple);background:var(--purple);color:#fff;padding:11px 16px;font-size:14px;font-weight:760;cursor:pointer}.btn.secondary{color:var(--purple);background:#fff}.btn.ghost{color:#6b5f7a;border-color:#dad4e2;background:transparent}.btn:hover{background:#383076}.btn.secondary:hover,.btn.ghost:hover{background:var(--lav);color:var(--deep)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.controls .btn{flex:1 1 185px}
+.facilitator{border:1px dashed #c7bbea;background:#faf8ff;border-radius:12px;padding:13px 15px;margin:19px 0;color:#53496c;font-size:13px}.facilitator summary{cursor:pointer;font-weight:800;color:var(--purple)}.facilitator p{margin:9px 0 3px}
+.leaf-stage{position:relative;border:1px solid #e5e1f2;border-radius:15px;overflow:hidden;min-height:195px;background:linear-gradient(165deg,#f8f5ff 0%,#f4f8fb 60%,#e9f0fa 100%);margin:15px 0}.stream{position:absolute;top:50px;left:-10%;height:110px;width:120%;border-radius:50%;background:#dceaf7;transform:rotate(-6deg);box-shadow:0 0 0 17px #eef5fc inset}.stream:after{content:"";position:absolute;inset:32px 30px;border-top:2px dashed rgba(113,132,182,.35);border-bottom:2px dashed rgba(113,132,182,.32);border-radius:60%}
+.leaf{position:absolute;left:7%;top:91px;min-width:165px;max-width:70%;padding:14px 18px;background:#b9d6ad;color:#264a32;border-radius:90% 5% 90% 8%;box-shadow:0 8px 13px rgba(74,112,62,.13);transform:rotate(-10deg);font-size:13px;font-weight:650;line-height:1.3;overflow-wrap:anywhere}
+.leaf.move{animation:floatleaf 9s linear 1 forwards}@keyframes floatleaf{0%{left:5%;transform:rotate(-10deg)}45%{transform:translateY(8px) rotate(4deg)}100%{left:74%;transform:translateY(-12px) rotate(11deg);opacity:.68}}@media(prefers-reduced-motion:reduce){.leaf.move{animation:none}}
+.leaf-caption{position:absolute;top:12px;left:18px;color:#675d86;font-size:12px;font-weight:800}
+.checkrow{display:flex;align-items:flex-start;gap:9px;margin:13px 0;font-size:13px;color:#554f62}.checkrow input{margin-top:4px;accent-color:var(--purple)}
+.callout{background:var(--mint);border-radius:12px;padding:15px 16px;color:#31554b;font-size:14px;margin:18px 0}
+.exercise-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:17px 0}
+.exercise-list .mini{padding:14px 12px;border:1px solid #e7e0ee;border-radius:12px;background:#fcfbff}
+.mini h3{font-size:14px;color:var(--deep)}.mini p{font-size:12px;line-height:1.5;color:var(--muted);margin:0}
+.navigation{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:20px;margin-top:19px}
+.footer-actions{background:#fff;border:1px solid var(--line);border-radius:17px;padding:22px 25px}.privacy{margin-top:12px;color:#716a79;font-size:12px}
+.footer-links{font-size:13px;margin-top:22px;display:flex;flex-wrap:wrap;gap:17px}
+.print-only{display:none}
+@media(max-width:710px){.wrap{padding:16px 12px 55px}.site-nav{min-height:60px;flex-direction:column;align-items:flex-start;padding:13px;gap:8px}.site-links{gap:12px}.hero{padding:23px 19px}.panel{padding:21px 17px}.stepper{gap:5px}.step-btn{padding:10px 4px;font-size:10px;display:block}.step-btn span{margin:0 auto 4px}.grid2,.exercise-list{grid-template-columns:1fr}.observer{grid-template-columns:1fr}.leaf{max-width:78%}}
+@media print{@page{size:A4;margin:15mm}body{background:#fff}.no-print{display:none!important}.print-only{display:block!important;font:11pt/1.45 Arial,sans-serif;color:#29243a}.print-only h1{font-size:22pt}.print-only h2{font-size:14pt;margin-top:15px}.print-item{padding:8px 0;border-bottom:1px solid #ddd;white-space:pre-wrap;overflow-wrap:anywhere;break-inside:avoid}.print-label{font-size:9pt;color:#5c5278;font-weight:800}.print-value{min-height:14px;margin-top:3px}}
+</style></head>
+<body>
+<header class="site-header no-print"><div class="site-nav"><a href="../index.html" class="site-logo">Анастасия Церковникова<small>Психолог-консультант · КПТ</small></a><nav class="site-links"><a href="../index.html">Все задания</a><a href="https://t.me/tser_a" target="_blank" rel="noopener noreferrer">Telegram</a><a href="https://vk.com/id588880" target="_blank" rel="noopener noreferrer">ВКонтакте</a></nav></div></header>
+<div class="wrap no-print">
+<a href="../index.html" class="back">← Вернуться к библиотеке упражнений</a>
+<header class="hero">
+<div class="eyebrow">Практика между встречами · ACT</div>
+<h1>Мысли — это мысли</h1>
+<p class="lead">Тренировка когнитивного разделения: замечать мысли, не превращая каждую из них в задачу, которую нужно решить прямо сейчас.</p>
+<div class="note"><strong>Мы не будем выключать мысли.</strong> Задача — тренировать выбор: что делать, когда мысль пришла, и куда направить внимание, даже если она продолжает звучать на фоне.</div>
+<div class="pills"><span class="pill">4 этапа</span><span class="pill">15–25 минут с ведущим</span><span class="pill">Можно повторять самостоятельно</span><span class="pill">Без регистрации</span></div>
+</header>
+<nav class="stepper" id="stepper" aria-label="Этапы упражнения"></nav>
+<main>
+<section class="panel screen current" data-step="0">
+<div class="section-eyebrow">Этап 1 · Исследование</div>
+<h2>Какая мысль вас захватывает?</h2>
+<p class="small">Возьмите одну типичную мысль, которая появляется в нерабочее время. Не нужно разбирать всю ситуацию — сейчас исследуем сам мыслительный процесс.</p>
+<div class="field"><label for="thought">Что именно говорит вам разум?</label><div class="help">Запишите короткую фразу, а не длинную историю.</div><textarea id="thought" placeholder="Например: «Завтра снова придется решать эту проблему» или «А вдруг что-то пойдет не так?»"></textarea></div>
+<div class="field"><label for="reaction">Что вы обычно делаете, когда появляется эта мысль?</label><textarea id="reaction" placeholder="Начинаю искать решение, мысленно проигрываю разговор, стараюсь отвлечься, проверяю сообщения…"></textarea></div>
+<div class="grid2"><div class="rangebox"><div class="range-head"><span>Насколько мысль захватывает внимание?</span><span id="beforeScore" class="num">—</span></div><input id="before" type="range" min="0" max="10" value="5"><div class="scale"><span>0 — почти нет</span><span>10 — полностью</span></div></div><div class="rangebox"><div class="range-head"><span>Насколько трудно вернуться к занятию?</span><span id="hardScore" class="num">—</span></div><input id="hard" type="range" min="0" max="10" value="5"><div class="scale"><span>0 — легко</span><span>10 — крайне трудно</span></div></div></div>
+<details class="facilitator"><summary>Для специалиста · вопросы</summary><p>«Когда мысль пришла, что вы сделали в следующие 20 секунд?», «Какого результата вы пытались добиться — решить вопрос или добиться тишины в голове?», «Что изменилось в вашем поведении?» Уточняем функцию мыслительного процесса без диспута его содержания.</p></details>
+<div class="navigation"><span></span><button type="button" class="btn" data-next>Далее: наблюдать мысль →</button></div>
+</section>
+<section class="panel screen" data-step="1">
+<div class="section-eyebrow">Этап 2 · Дефузия</div>
+<h2>Из мысли — в наблюдение</h2>
+<p>Содержание мысли не меняется. Меняется ваша позиция по отношению к ней.</p>
+<div class="prompt"><div class="small">1. Мысленно прочитайте обычную формулировку:</div><div class="highlight" id="rawThought">«Завтра снова придется решать эту проблему»</div>
+<div class="small">2. Теперь добавьте начало:</div><div class="highlight" id="awareThought">«У меня появилась мысль, что завтра снова придется решать эту проблему».</div>
+<div class="small">3. И еще один шаг назад:</div><div class="highlight" id="observerThought">«Я замечаю, что мой разум снова предлагает мне подумать о завтрашней проблеме».</div></div>
+<p class="small">Произнесите три варианта неторопливо. Что меняется в отношении к мысли? Не обязательно чувствовать облегчение — достаточно заметить различие.</p>
+<div class="observer"><div><strong>Практика «Слушаю свой разум»</strong><p class="small">На 30 секунд просто отмечайте, какие мысли появляются. Не спорьте с ними, не дополняйте их и не требуйте, чтобы они исчезли.</p></div><div class="timer" id="timer30" aria-live="polite">00:30</div></div>
+<div class="controls"><button class="btn" id="start30" type="button">Начать 30 секунд</button><button class="btn secondary" id="reset30" type="button">Сбросить</button></div>
+<div class="field"><label for="observe">Что вы заметили?</label><textarea id="observe" placeholder="Например: мысли продолжают приходить; я заметил, как начал строить новый сценарий, и снова вернулся к наблюдению."></textarea></div>
+<details class="facilitator"><summary>Для специалиста · что спросить после эксперимента</summary><p>«Какая версия мысли сильнее увлекала вас в решение проблемы?», «Могли ли вы наблюдать и не отвечать ей?», «Если мысль возвращалась — это мешало упражнению или как раз давало материал для тренировки?» Не оценивай успех через уменьшение тревоги.</p></details>
+<div class="navigation"><button class="btn ghost" data-prev type="button">← Назад</button><button class="btn" data-next type="button">Далее: образы мыслей →</button></div>
+</section>
+<section class="panel screen" data-step="2">
+<div class="section-eyebrow">Этап 3 · Наблюдение без борьбы</div>
+<h2>Листья на ручье</h2>
+<p class="small">Это одна из классических метафор ACT. Представьте, что каждая приходящая мысль — надпись на листе, проплывающем по воде. Лист может двигаться медленно, задержаться или вернуться. Вам не нужно его подгонять.</p>
+<div class="leaf-stage" role="img" aria-label="Схематичный ручей с листом, на котором может появиться мысль"><div class="leaf-caption">Наблюдаю, не управляю</div><div class="stream"></div><div class="leaf" id="leaf">Моя мысль</div></div>
+<div class="controls"><button class="btn secondary" type="button" id="sendLeaf">Поместить мысль на лист</button><button class="btn ghost" type="button" id="resetLeaf">Начать образ заново</button></div>
+<div class="note"><strong>Если мысль зацепила:</strong> «Ага, я уже решаю эту проблему в голове». Заметьте это и снова представьте себя у ручья. Не нужно изо всех сил «отпускать» мысль или пытаться добиться, чтобы она уплыла.</div>
+<div class="field"><label for="leafReflection">Когда вы оказались «внутри мысли» — что помогло заметить это?</label><textarea id="leafReflection" placeholder="Например: заметил, что снова начал искать аргументы и планировать разговор…"></textarea></div>
+<div class="examples">Если образ ручья вам не подходит, можно мысленно наблюдать поезд с вагонами «мысли», «чувства», «порывы что-то сделать». Принцип тот же: можно замечать движение, не садясь в каждый вагон.</div>
+<details class="facilitator"><summary>Для специалиста · как провести</summary><p>1–3 минуты с паузами: предложи образ ручья, попроси поместить мысль на лист; если Андрей начинает ее анализировать, мягко спроси: «Где вы сейчас — наблюдаете или уже решаете?» Возвращение к наблюдению, а не исчезновение листа, — центральный момент обучения.</p></details>
+<div class="navigation"><button class="btn ghost" data-prev type="button">← Назад</button><button class="btn" data-next type="button">Далее: реальные действия →</button></div>
+</section>
+<section class="panel screen" data-step="3">
+<div class="section-eyebrow">Этап 4 · Перенос в жизнь</div>
+<h2>Мысль может быть со мной, а я — продолжать жить</h2>
+<p>Вы уже можете играть на гитаре, читать, разговаривать или отдыхать. Сейчас мы тренируем <strong>другое</strong>: оставаться в занятии, когда параллельно возникает мысль о работе.</p>
+<div class="field"><label for="activity">К какому занятию вы хотите вернуться?</label><textarea id="activity" placeholder="Например: 10 минут играть на гитаре, не оценивая, удалось ли перестать думать о работе."></textarea></div>
+<div class="exercise-list"><div class="mini"><h3>1 · Замечаю</h3><p>«Появилась мысль о работе».</p></div><div class="mini"><h3>2 · Не спорю</h3><p>«Мой разум снова предлагает решить эту задачу. Это мысль, а не приказ».</p></div><div class="mini"><h3>3 · Возвращаюсь</h3><p>«Я выбираю продолжить то, чем занят, даже если мысль пока звучит».</p></div></div>
+<div class="callout"><strong>Парадокс упражнения:</strong> рабочая мысль может остаться в голове. Если вы на несколько секунд снова включились в свое дело — вы уже потренировали новый способ реагирования. Не нужно проверять каждые 30 секунд, исчезла ли мысль.</div>
+<div class="observer"><div><strong>Мини-эксперимент · 60 секунд</strong><p class="small">На сессии можно слушать звуки, рассматривать предмет или читать короткий текст. Дома — сыграть фразу на гитаре или продолжить разговор. Мысли допустимы; практика — возвращаться к выбранному действию.</p></div><div class="timer" id="timer60" aria-live="polite">01:00</div></div>
+<div class="controls"><button type="button" class="btn" id="start60">Начать 60 секунд</button><button type="button" class="btn secondary" id="reset60">Сбросить</button></div>
+<div class="field"><label for="microResult">Что произошло во время опыта?</label><textarea id="microResult" placeholder="Мысль вернулась дважды. Я замечал это и снова слушал/читал/играл."></textarea></div>
+<div class="grid2"><div class="rangebox"><div class="range-head"><span>Насколько мысль сейчас руководит моим поведением?</span><span id="afterScore" class="num">—</span></div><input id="after" type="range" min="0" max="10" value="5"><div class="scale"><span>0 — почти не руководит</span><span>10 — полностью</span></div></div><div class="rangebox"><div class="range-head"><span>Насколько могу вернуться к своему делу?</span><span id="returnScore" class="num">—</span></div><input id="return" type="range" min="0" max="10" value="5"><div class="scale"><span>0 — пока не могу</span><span>10 — вполне могу</span></div></div></div>
+<div class="field"><label for="workAction">Если возникла реальная срочная задача — какое одно действие необходимо?</label><div class="help">Если ничего делать сейчас не требуется, оставьте пустым. Записать задачу на завтра можно один раз, без повторных проверок.</div><textarea id="workAction" placeholder="Например: завтра в 10:00 уточнить срок ответа подрядчика."></textarea></div>
+<div class="field"><label for="promise">Как я попробую тренироваться между встречами?</label><textarea id="promise" placeholder="Например: 3–5 минут во время обычного вечернего занятия. Цель — возвращаться к делу, а не добиваться полного отсутствия мыслей."></textarea></div>
+<details class="facilitator"><summary>Для специалиста · закрепление</summary><p>Спроси: «Вы пытались избавиться от мысли или позволяли ей быть, продолжая действие?», «Когда она вернулась, что вы сделали?», «Как выглядел бы успех, если мысли не исчезнут?» Поддерживай различие между реальной рабочей задачей и автоматическим многократным обдумыванием.</p></details>
+<div class="navigation"><button type="button" class="btn ghost" data-prev>← Назад</button><button type="button" class="btn secondary" id="finish">Вернуться к началу</button></div>
+</section>
+</main>
+<section class="footer-actions"><h2>Сохранить свои наблюдения</h2>
+<p class="small">Записи автоматически сохраняются только в браузере этого устройства. Их можно скачать в виде PDF или TXT и обсудить со специалистом. Данные на сервер не отправляются.</p>
+<div class="controls"><button type="button" class="btn" id="pdf">Сохранить PDF</button><button type="button" class="btn secondary" id="txt">Скачать TXT</button><button type="button" class="btn ghost" id="clear">Очистить ответы</button></div>
+<p id="status" class="small" role="status">При использовании общего устройства другие пользователи этого браузера могут увидеть сохраненные записи.</p></section>
+<div class="footer-links"><a href="../index.html">Библиотека упражнений</a><a href="https://t.me/tser_a" target="_blank" rel="noopener noreferrer">Написать специалисту в Telegram</a></div>
+</div><section class="print-only" id="printView"></section>
+<script>
+(function(){
+"use strict";
+var KEY="client-practicum-defusion-v1";
+var fields=["thought","reaction","observe","leafReflection","activity","microResult","workAction","promise"];
+var names={thought:"Рабочая мысль",reaction:"Моя обычная реакция",observe:"Что заметил в упражнении «Наблюдатель»",leafReflection:"Что заметил у ручья",activity:"Выбранное занятие",microResult:"Результат практики с занятием",workAction:"Конкретное рабочее действие (если нужно)",promise:"Мой способ тренировки"};
+var scores=["before","hard","after","return"];
+var scoreNames={before:"Захваченность мыслью до",hard:"Сложность возвращения к делу до",after:"Влияние мысли на поведение после",return:"Возможность вернуться к делу после"};
+var state={},step=0;
+fields.forEach(function(k){state[k]=""});scores.forEach(function(k){state[k]=null});
+try{var stored=JSON.parse(localStorage.getItem(KEY)||"null");if(stored&&typeof stored==="object"&&!Array.isArray(stored)){fields.forEach(function(k){if(typeof stored[k]==="string")state[k]=stored[k]});scores.forEach(function(k){if(typeof stored[k]==="number"&&stored[k]>=0&&stored[k]<=10)state[k]=stored[k]})}}catch(e){}
+function $(id){return document.getElementById(id)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){$("status").textContent="Сохранение в браузере недоступно. Используйте TXT или PDF."}}
+function text(k){return String(state[k]||"").trim()}
+function dynamic(){var v=text("thought")||"Завтра снова придется решать эту проблему";v=v.replace(/[«»]/g,"").replace(/\.*$/,"");$("rawThought").textContent="«"+v+"».";
+$("awareThought").textContent="«У меня появилась мысль, что "+v.slice(0,1).toLowerCase()+v.slice(1)+"».";
+$("observerThought").textContent="«Я замечаю, что мой разум снова предлагает мне думать об этом: "+v+"».";
+$("leaf").textContent=v;
+}
+fields.forEach(function(k){var el=$(k);el.value=state[k];el.addEventListener("input",function(){state[k]=el.value;save();if(k==="thought")dynamic()})});
+scores.forEach(function(k){var el=$(k);el.value=state[k]===null?5:state[k];function score(){ $(k+"Score").textContent=state[k]===null?"—":state[k]+"/10"}el.addEventListener("input",function(){state[k]=Number(el.value);score();save()});score()});
+dynamic();
+var titles=["Мысль","Наблюдение","Образы","Действие"];
+function renderStepper(){$("stepper").innerHTML="";titles.forEach(function(v,i){var b=document.createElement("button");b.type="button";b.className="step-btn";b.setAttribute("aria-current",i===step?"step":"false");var n=document.createElement("span");n.textContent=i+1;b.append(n,document.createTextNode(v));b.addEventListener("click",function(){show(i)});$("stepper").append(b)})}
+function show(n){step=Math.max(0,Math.min(3,n));document.querySelectorAll("[data-step]").forEach(function(el){var current=Number(el.getAttribute("data-step"))===step;el.classList.toggle("current",current)});renderStepper();if(window.scrollY>160)document.getElementById("stepper").scrollIntoView({behavior:"smooth",block:"start"})}
+document.querySelectorAll("[data-next]").forEach(function(b){b.addEventListener("click",function(){show(step+1)})});
+document.querySelectorAll("[data-prev]").forEach(function(b){b.addEventListener("click",function(){show(step-1)})});
+$("finish").addEventListener("click",function(){show(0)});
+function timer(start,stop,label,seconds){var id=null,remaining=seconds;function paint(){$(label).textContent=(Math.floor(remaining/60)<10?"0":"")+Math.floor(remaining/60)+":"+(remaining%60<10?"0":"")+remaining%60}
+$(start).addEventListener("click",function(){if(id!==null)return;$(start).textContent="Идет практика…";id=setInterval(function(){remaining--;paint();if(remaining<=0){clearInterval(id);id=null;$(start).textContent="Повторить";remaining=seconds;setTimeout(function(){if(id===null)paint()},1400);$("status").textContent="Практика завершена. Заметьте, что происходило с мыслями и вниманием."}},1000)});
+$(stop).addEventListener("click",function(){if(id!==null){clearInterval(id);id=null}remaining=seconds;paint();$(start).textContent=seconds===30?"Начать 30 секунд":"Начать 60 секунд"});paint()}
+timer("start30","reset30","timer30",30);
+timer("start60","reset60","timer60",60);
+function resetLeaf(){$("leaf").classList.remove("move");void $("leaf").offsetWidth}
+$("sendLeaf").addEventListener("click",function(){resetLeaf();$("leaf").classList.add("move")});
+$("resetLeaf").addEventListener("click",resetLeaf);
+function printBlock(root,label,val){var box=document.createElement("div");box.className="print-item";var title=document.createElement("div");title.className="print-label";title.textContent=label;var content=document.createElement("div");content.className="print-value";content.textContent=(val===null||val===undefined||String(val).trim()==="")?"—":String(val);box.append(title,content);root.append(box)}
+function buildPrint(){var root=$("printView");root.textContent="";var h=document.createElement("h1");h.textContent="Мысли — это мысли · Когнитивное разделение";root.append(h);var h2=document.createElement("h2");h2.textContent="Наблюдения по упражнению";root.append(h2);fields.forEach(function(k){printBlock(root,names[k],state[k])});scores.forEach(function(k){printBlock(root,scoreNames[k],state[k]===null?null:state[k]+"/10")})}
+$("pdf").addEventListener("click",function(){buildPrint();$("status").textContent="В окне печати выберите «Сохранить как PDF».";window.print()});
+window.addEventListener("beforeprint",buildPrint);
+$("txt").addEventListener("click",function(){var out=["МЫСЛИ — ЭТО МЫСЛИ","ACT · Когнитивное разделение",""];fields.forEach(function(k){out.push(names[k]+": "+(text(k)||"—"),"")});scores.forEach(function(k){out.push(scoreNames[k]+": "+(state[k]===null?"—":state[k]+"/10"))});var blob=new Blob(["\uFEFF",out.join("\n")],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Тренажер_когнитивного_разделения.txt";document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},3000);$("status").textContent="Текстовый файл подготовлен для сохранения."});
+$("clear").addEventListener("click",function(){if(!confirm("Очистить все ответы? Если они нужны, сначала сохраните файл."))return;fields.forEach(function(k){state[k]="";$(k).value=""});scores.forEach(function(k){state[k]=null;$(k).value=5;$(k+"Score").textContent="—"});save();dynamic();resetLeaf();show(0);$("status").textContent="Ответы очищены."});
+show(0);
+})();
+</script></body></html>
